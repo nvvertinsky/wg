@@ -6,6 +6,17 @@ wget -O /dev/null https://speedtest.selectel.ru/100MB  # Проверить ск
 
 
 # Настройка iptables (добавить -A, удалить -D, выполнится в конце -P)
+```
+sudo ufw status verbose
+sudo ufw allow 22/tcp       # Разрешаем SSH (порт 22/tcp) — обязательно до включения UFW!
+sudo ufw allow 80/tcp       # Разрешаем HTTP
+sudo ufw allow 443/tcp      # Разрешаем HTTPS
+sudo ufw allow 10050/tcp    # Разрешаем (Zabbix agent)
+sudo ufw allow 51830/udp    # wg
+sudo ufw allow icmp         # Разрешаем ICMP (пинг)
+sudo ufw enable
+```
+
 
 ```
 sudo iptables -S                                       
