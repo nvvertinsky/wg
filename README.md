@@ -5,7 +5,7 @@ wget -O /dev/null https://speedtest.selectel.ru/100MB  # Проверить ск
 ```
 
 
-# Настройка iptables (добавить -A, удалить -D, выполнится в конце -P)
+# ufw
 ```
 sudo ufw status verbose
 sudo ufw allow 22/tcp       # Разрешаем SSH (порт 22/tcp) — обязательно до включения UFW!
@@ -15,32 +15,6 @@ sudo ufw allow 10050/tcp    # Разрешаем (Zabbix agent)
 sudo ufw allow 51830/udp    # wg
 sudo ufw allow icmp         # Разрешаем ICMP (пинг)
 sudo ufw enable
-```
-
-
-```
-sudo iptables -S                                       
-```
-```
-iptables -A INPUT -i lo -j ACCEPT                      # Все порты доступны для запросов с самого сервера
-```
-```
-iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT   # Разрешаем Ответные пакеты для уже установленных соединений
-```
-```
-iptables -A INPUT -p tcp --dport 22 -j ACCEPT          # Разрешаем ssh
-```
-```
-iptables -A INPUT -p tcp --dport 80  -j ACCEPT         # Разрешаем HTTP
-iptables -A INPUT -p tcp --dport 443 -j ACCEPT         # Разрешаем HTTPS
-iptables -A INPUT -p tcp --dport 10050 -j ACCEPT       # Статистика для провайдера
-iptables -A INPUT -p udp --dport 51830 -j ACCEPT
-```
-```
-iptables -A INPUT -p icmp -j ACCEPT                    # чтобы ping работал
-```
-```
-iptables -P INPUT DROP                                 # Запрещаем все остальное
 ```
 
 <br>
