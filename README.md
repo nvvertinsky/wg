@@ -4,6 +4,8 @@ sudo mtr --report --report-cycles=50 8.8.8.8           # Посмотреть г
 wget -O /dev/null https://speedtest.selectel.ru/100MB  # Проверить скорость
 ```
 
+<br>
+<br>
 
 # ufw
 ```
@@ -17,7 +19,6 @@ sudo ufw allow icmp         # Разрешаем ICMP (пинг)
 sudo ufw enable
 ```
 
-<br>
 <br>
 <br>
 
@@ -85,7 +86,6 @@ WantedBy=multi-user.target
 sudo systemctl start wstunnel && sudo systemctl enable wstunnel
 ```
 
-<br>
 <br>
 <br>
 
@@ -171,7 +171,6 @@ AllowedIPs = 0.0.0.0/0
 PersistentKeepalive = 20
 ```
 
-<br>
 <br>
 <br>
 
@@ -281,7 +280,6 @@ sudo systemctl start ck-server
 sudo systemctl start ck-client
 ```
 
-<br>
 <br>
 <br>
 
